@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Watch the latest trending video.">
+  <meta name="theme-color" content="#07070c">
+
+  <title>Trending Video 🔥</title>
+
+  <style>
+
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 50% -10%,
+          rgba(94, 76, 255, .24),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 100% 40%,
+          rgba(255, 48, 132, .12),
+          transparent 30%
+        ),
+        linear-gradient(
+          180deg,
+          #0d0d16 0%,
+          #08080d 45%,
+          #050508 100%
+        );
+
+      overflow-x: hidden;
+    }
+
+
+    /* =====================================================
+       BACKGROUND GLOW
+    ===================================================== */
+
+    body::before {
+      content: "";
+      position: fixed;
+
+      width: 350px;
+      height: 350px;
+
+      top: 15%;
+      left: -180px;
+
+      border-radius: 50%;
+
+      background: rgba(88, 70, 255, .09);
+
+      filter: blur(80px);
+
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+
+      position: fixed;
+
+      width: 300px;
+      height: 300px;
+
+      right: -150px;
+      bottom: 10%;
+
+      border-radius: 50%;
+
+      background: rgba(255, 35, 120, .07);
+
+      filter: blur(80px);
+
+      pointer-events: none;
+    }
+
+
+    /* =====================================================
+       MAIN
+    ===================================================== */
+
+    .page {
+      position: relative;
+      z-index: 2;
+
+      width: 100%;
+      max-width: 900px;
+
+      margin: 0 auto;
+
+      padding: 28px 15px 45px;
+    }
+
+
+    /* =====================================================
+       TOP HEADER
+    ===================================================== */
+
+    .top-label {
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      margin-bottom: 10px;
+    }
+
+    .top-label span {
+      padding: 7px 13px;
+
+      border-radius: 50px;
+
+      background: rgba(255,255,255,.055);
+
+      border: 1px solid rgba(255,255,255,.10);
+
+      color: #bdbdca;
+
+      font-size: 10px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.6px;
+
+      backdrop-filter: blur(12px);
+    }
+
+
+    .main-title {
+      text-align: center;
+
+      font-size: 29px;
+
+      line-height: 1.15;
+
+      font-weight: 950;
+
+      letter-spacing: -.7px;
+
+      margin-bottom: 7px;
+    }
+
+
+    .main-title .fire {
+      display: inline-block;
+
+      filter: drop-shadow(
+        0 0 10px rgba(255, 105, 45, .45)
+      );
+    }
+
+
+    .title-description {
+      max-width: 520px;
+
+      margin: 0 auto 24px;
+
+      text-align: center;
+
+      color: #858591;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+
+    /* =====================================================
+       VIDEO AREA
+    ===================================================== */
+
+    .video-section {
+      position: relative;
+
+      width: 100%;
+
+      max-width: 430px;
+
+      margin: 0 auto;
+    }
+
+
+    .video-glow {
+      position: absolute;
+
+      inset: 15px -10px -15px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(92, 68, 255, .24),
+          rgba(255, 38, 128, .16)
+        );
+
+      filter: blur(28px);
+
+      opacity: .65;
+
+      pointer-events: none;
+    }
+
+
+    .video-card {
+      position: relative;
+
+      z-index: 2;
+
+      width: 100%;
+
+      overflow: hidden;
+
+      border-radius: 25px;
+
+      background: #000;
+
+      border: 1px solid rgba(255,255,255,.13);
+
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.60),
+        inset 0 0 0 1px rgba(255,255,255,.025);
+    }
+
+
+    .video-card video {
+      display: block;
+
+      width: 100%;
+
+      height: auto;
+
+      aspect-ratio: 400 / 322;
+
+      object-fit: cover;
+
+      background: #000;
+    }
+
+
+    /* =====================================================
+       WATCH BADGE
+    ===================================================== */
+
+    .watch-badge {
+      position: absolute;
+
+      top: 14px;
+      left: 14px;
+
+      z-index: 5;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      padding: 8px 13px;
+
+      border-radius: 50px;
+
+      background: rgba(0,0,0,.68);
+
+      border: 1px solid rgba(255,255,255,.13);
+
+      color: #fff;
+
+      font-size: 9px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.2px;
+
+      backdrop-filter: blur(12px);
+    }
+
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #ff365e;
+
+      box-shadow:
+        0 0 5px #ff365e,
+        0 0 13px rgba(255,54,94,.8);
+
+      animation: livePulse 1.4s infinite;
+    }
+
+
+    @keyframes livePulse {
+
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.45);
+        opacity: .55;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+    }
+
+
+    /* =====================================================
+       PLAY BUTTON
+    ===================================================== */
+
+    .play-overlay {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 4;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      pointer-events: none;
+
+      transition:
+        opacity .25s ease,
+        transform .25s ease;
+    }
+
+
+    .play-button {
+      width: 72px;
+      height: 72px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      padding-left: 4px;
+
+      border-radius: 50%;
+
+      background: rgba(255,255,255,.96);
+
+      color: #08080d;
+
+      font-size: 28px;
+
+      box-shadow:
+        0 12px 35px rgba(0,0,0,.45),
+        0 0 0 8px rgba(255,255,255,.07),
+        0 0 35px rgba(255,255,255,.14);
+
+      animation: playFloat 2.2s ease-in-out infinite;
+    }
+
+
+    @keyframes playFloat {
+
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.055);
+      }
+
+    }
+
+
+    /* =====================================================
+       VIDEO INFO
+    ===================================================== */
+
+    .video-info {
+      text-align: center;
+
+      margin: 22px auto 0;
+    }
+
+
+    .video-info h2 {
+      max-width: 650px;
+
+      margin: 0 auto;
+
+      font-size: 20px;
+
+      line-height: 1.35;
+
+      font-weight: 950;
+
+      letter-spacing: -.3px;
+    }
+
+
+    .video-info h2 span {
+      display: inline-block;
+
+      filter: drop-shadow(
+        0 0 10px rgba(255, 100, 40, .25)
+      );
+    }
+
+
+    .video-info p {
+      max-width: 550px;
+
+      margin: 8px auto 0;
+
+      color: #858591;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+
+    /* =====================================================
+       CTA BOX
+    ===================================================== */
+
+    .cta {
+      width: 100%;
+
+      max-width: 520px;
+
+      margin: 20px auto 25px;
+
+      padding: 14px 18px;
+
+      text-align: center;
+
+      border-radius: 15px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,.065),
+          rgba(255,255,255,.025)
+        );
+
+      border: 1px solid rgba(255,255,255,.085);
+
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.035);
+
+      color: #d6d6df;
+
+      font-size: 11px;
+
+      font-weight: 700;
+    }
+
+
+    /* =====================================================
+       AD SECTION
+    ===================================================== */
+
+    .ad-label {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 9px;
+
+      margin: 22px auto 9px;
+
+      color: #60606b;
+
+      font-size: 8px;
+
+      font-weight: 900;
+
+      letter-spacing: 1.7px;
+
+      text-transform: uppercase;
+    }
+
+
+    .ad-label::before,
+    .ad-label::after {
+      content: "";
+
+      width: 35px;
+      height: 1px;
+
+      background: rgba(255,255,255,.07);
+    }
+
+
+    /* =====================================================
+       BANNER 320x50
+    ===================================================== */
+
+    .banner-box {
+      width: 100%;
+
+      max-width: 320px;
+
+      min-height: 50px;
+
+      margin: 0 auto 28px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      overflow: hidden;
+
+      border-radius: 10px;
+    }
+
+
+    /* =====================================================
+       TRENDING TITLE
+    ===================================================== */
+
+    .trending-heading {
+      margin: 30px auto 16px;
+
+      text-align: center;
+    }
+
+
+    .trending-heading .mini {
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: #777783;
+
+      font-size: 9px;
+
+      font-weight: 800;
+
+      letter-spacing: 1.4px;
+    }
+
+
+    .trending-heading h3 {
+      font-size: 19px;
+
+      font-weight: 950;
+
+      letter-spacing: -.3px;
+    }
+
+
+    .trending-heading h3 span {
+      filter: drop-shadow(
+        0 0 10px rgba(255, 102, 38, .4)
+      );
+    }
+
+
+    /* =====================================================
+       TRENDING CARDS
+    ===================================================== */
+
+    .trending-grid {
+      width: 100%;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-bottom: 25px;
+    }
+
+
+    .trend-card {
+      position: relative;
+
+      min-height: 105px;
+
+      padding: 15px;
+
+      display: flex;
+
+      align-items: flex-end;
+
+      overflow: hidden;
+
+      border-radius: 16px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.065),
+          rgba(255,255,255,.018)
+        );
+
+      border: 1px solid rgba(255,255,255,.07);
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,.20);
+
+      transition:
+        transform .2s ease,
+        border-color .2s ease;
+    }
+
+
+    .trend-card:hover {
+      transform: translateY(-3px);
+
+      border-color:
+        rgba(255,255,255,.15);
+    }
+
+
+    .trend-card::before {
+      content: "";
+
+      position: absolute;
+
+      width: 90px;
+      height: 90px;
+
+      top: -40px;
+      right: -30px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(91,74,255,.18);
+
+      filter: blur(25px);
+    }
+
+
+    .trend-card:nth-child(2)::before {
+      background:
+        rgba(255,48,126,.16);
+    }
+
+
+    .trend-card:nth-child(3)::before {
+      background:
+        rgba(0,191,255,.13);
+    }
+
+
+    .trend-card:nth-child(4)::before {
+      background:
+        rgba(255,180,0,.12);
+    }
+
+
+    .trend-content {
+      position: relative;
+
+      z-index: 2;
+    }
+
+
+    .trend-number {
+      margin-bottom: 4px;
+
+      color: #73737e;
+
+      font-size: 9px;
+
+      font-weight: 900;
+
+      letter-spacing: 1px;
+    }
+
+
+    .trend-title {
+      color: #e9e9ef;
+
+      font-size: 12px;
+
+      line-height: 1.35;
+
+      font-weight: 800;
+    }
+
+
+    /* =====================================================
+       NATIVE AD
+    ===================================================== */
+
+    .native-box {
+      width: 100%;
+
+      max-width: 900px;
+
+      min-height: 50px;
+
+      margin: 0 auto 30px;
+
+      padding: 5px;
+
+      overflow: hidden;
+
+      text-align: center;
+
+      border-radius: 17px;
+
+      background:
+        rgba(255,255,255,.018);
+
+      border: 1px solid rgba(255,255,255,.045);
+    }
+
+
+    /* =====================================================
+       HISTATS
+    ===================================================== */
+
+    #histats_counter {
+      width: 1px;
+      height: 1px;
+
+      overflow: hidden;
+
+      opacity: 0;
+
+      position: absolute;
+
+      left: -9999px;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .footer {
+      margin-top: 30px;
+
+      padding-top: 18px;
+
+      border-top: 1px solid rgba(255,255,255,.05);
+
+      text-align: center;
+
+      color: #50505b;
+
+      font-size: 9px;
+
+      letter-spacing: .4px;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 600px) {
+
+      .page {
+        padding:
+          20px
+          9px
+          35px;
+      }
+
+
+      .main-title {
+        font-size: 24px;
+      }
+
+
+      .title-description {
+        margin-bottom: 20px;
+      }
+
+
+      .video-section {
+        max-width: 100%;
+      }
+
+
+      .video-card {
+        border-radius: 21px;
+      }
+
+
+      .play-button {
+        width: 62px;
+        height: 62px;
+
+        font-size: 24px;
+      }
+
+
+      .video-info h2 {
+        font-size: 17px;
+      }
+
+
+      .cta {
+        font-size: 10px;
+
+        padding:
+          12px
+          13px;
+      }
+
+
+      .trending-heading h3 {
+        font-size: 17px;
+      }
+
+
+      .trending-grid {
+        gap: 9px;
+      }
+
+
+      .trend-card {
+        min-height: 95px;
+
+        padding: 12px;
+
+        border-radius: 14px;
+      }
+
+
+      .trend-title {
+        font-size: 11px;
+      }
+
+    }
+
+
+    /* =====================================================
+       VERY SMALL PHONE
+    ===================================================== */
+
+    @media (max-width: 350px) {
+
+      .main-title {
+        font-size: 21px;
+      }
+
+
+      .video-card {
+        border-radius: 18px;
+      }
+
+
+      .play-button {
+        width: 55px;
+        height: 55px;
+
+        font-size: 21px;
+      }
+
+
+      .trend-card {
+        min-height: 88px;
+
+        padding: 10px;
+      }
+
+
+      .trend-title {
+        font-size: 10px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+```
+<!-- =================================================
+     HEADER
+================================================== -->
+
+<div class="top-label">
+
+  <span>
+    🔥 TRENDING VIDEO
+  </span>
+
+</div>
+
+
+<h1 class="main-title">
+
+  Watch This
+  <span class="fire">👀</span>
+
+</h1>
+
+
+<p class="title-description">
+
+  Something everyone is talking about right now.
+
+</p>
+
+
+<!-- =================================================
+     VIDEO
+================================================== -->
+
+<section class="video-section">
+
+  <div class="video-glow"></div>
+
+
+  <div class="video-card">
+
+
+    <div class="watch-badge">
+
+      <span class="live-dot"></span>
+
+      WATCH NOW
+
+    </div>
+
+
+    <!-- =================================================
+         GANTI HANYA URL VIDEO DI BAWAH INI
+         
+         Contoh:
+         https://cdn.videy.co/xxxxxxxx.mp4
+    ================================================== -->
+
+    <video
+      id="mainVideo"
+      controls
+      playsinline
+      preload="metadata"
+    >
+
+      <source
+        src="https://cdn.videy.co/dg521EKH1.mp4"
+        type="video/mp4">
+
+      Your browser does not support HTML5 video.
+
+    </video>
+
+
+    <div
+      class="play-overlay"
+      id="playOverlay"
+    >
+
+      <div class="play-button">
+        ▶
+      </div>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     VIDEO TEXT
+================================================== -->
+
+<div class="video-info">
+
+  <h2>
+    Wanna Get Paid?
+    Here's the Easy Way
+    <span>👀🔥</span>
+  </h2>
+
+
+  <p>
+    Watch the video and discover what's trending right now.
+  </p>
+
+</div>
+
+
+<!-- =================================================
+     CTA
+================================================== -->
+
+<div class="cta">
+
+  👀 Stay until the end — you might want to see this.
+
+</div>
+
+
+<div class="ad-label">
+  Advertisement
+</div>
+
+
+<div class="banner-box">
+
+
+  <script>
+
+    atOptions = {
+
+      'key' : '203865316db12e2ca91a225627aa0027',
+
+      'format' : 'iframe',
+
+      'height' : 50,
+
+      'width' : 320,
+
+      'params' : {}
+
+    };
+
+  </script>
+
+
+  <script
+    src="https://gasptournament.com/203865316db12e2ca91a225627aa0027/invoke.js">
+  </script>
+
+
+</div>
+
+
+<!-- =================================================
+     TRENDING
+================================================== -->
+
+<div class="trending-heading">
+
+  <span class="mini">
+    WHAT'S HOT
+  </span>
+
+  <h3>
+    <span>🔥</span>
+    TRENDING RIGHT NOW
+  </h3>
+
+</div>
+
+
+<!-- =================================================
+     TRENDING CARDS
+================================================== -->
+
+<div class="trending-grid">
+
+
+  <div class="trend-card">
+
+    <div class="trend-content">
+
+      <div class="trend-number">
+        #01
+      </div>
+
+      <div class="trend-title">
+        Viral videos everyone's watching
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="trend-card">
+
+    <div class="trend-content">
+
+      <div class="trend-number">
+        #02
+      </div>
+
+      <div class="trend-title">
+        The latest thing blowing up
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="trend-card">
+
+    <div class="trend-content">
+
+      <div class="trend-number">
+        #03
+      </div>
+
+      <div class="trend-title">
+        Don't miss what's trending
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="trend-card">
+
+    <div class="trend-content">
+
+      <div class="trend-number">
+        #04
+      </div>
+
+      <div class="trend-title">
+        More content you may like
+      </div>
+
+    </div>
+
+  </div>
+
+
+</div>
+
+
+<div class="ad-label">
+  Advertisement
+</div>
+
+
+<div class="native-box">
+
+
+  <script
+    async="async"
+    data-cfasync="false"
+    src="https://gasptournament.com/203865316db12e2ca91a225627aa0027/invoke.js">
+  </script>
+
+
+  <div
+    id="container-203865316db12e2ca91a225627aa0027">
+  </div>
+
+
+</div>
+
+
+<!-- =================================================
+     HISTATS
+================================================== -->
+
+<div id="histats_counter"></div>
+
+
+<script type="text/javascript">
+
+  var _Hasync = _Hasync || [];
+
+
+  _Hasync.push([
+    'Histats.start',
+    '1,5044704,4,9,110,60,00011111'
+  ]);
+
+
+  _Hasync.push([
+    'Histats.fasi',
+    '1'
+  ]);
+
+
+  _Hasync.push([
+    'Histats.track_hits',
+    ''
+  ]);
+
+
+  (function() {
+
+    var hs =
+      document.createElement('script');
+
+    hs.type =
+      'text/javascript';
+
+    hs.async = true;
+
+    hs.src =
+      '//s10.histats.com/js15_as.js';
+
+
+    (
+      document.getElementsByTagName('head')[0] ||
+      document.getElementsByTagName('body')[0]
+    ).appendChild(hs);
+
+  })();
+
+</script>
+
+
+<noscript>
+
+  <a
+    href="/"
+    target="_blank"
+  >
+
+    <img
+      src="//sstatic1.histats.com/0.gif?5044704&101"
+      alt="counter create hit"
+      border="0"
+    >
+
+  </a>
+
+</noscript>
+
+
+<!-- =================================================
+     FOOTER
+================================================== -->
+
+<div class="footer">
+
+  © 2026 · Trending Video
+
+</div>
+```
+
+  </main>
+
+  <!-- =================================================
+       JAVASCRIPT
+  ================================================== -->
+
+  <script>
+
+    const video =
+      document.getElementById("mainVideo");
+
+    const overlay =
+      document.getElementById("playOverlay");
+
+
+    if (video && overlay) {
+
+
+      video.addEventListener(
+        "play",
+        function() {
+
+          overlay.style.opacity = "0";
+
+          overlay.style.transform =
+            "scale(.9)";
+
+        }
+      );
+
+
+      video.addEventListener(
+        "pause",
+        function() {
+
+          overlay.style.opacity = "1";
+
+          overlay.style.transform =
+            "scale(1)";
+
+        }
+      );
+
+
+      video.addEventListener(
+        "ended",
+        function() {
+
+          overlay.style.opacity = "1";
+
+          overlay.style.transform =
+            "scale(1)";
+
+        }
+      );
+
+    }
+
+  </script>
+
+</body>
+
+</html>
